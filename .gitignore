@@ -1,0 +1,65 @@
+# Environments
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.env.local
+.venv
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Word/Office temporary lock files
+~$*
+
+# Agent TTS audio cache (agent/agent/interview/tts_cache.py) — machine-local,
+# regenerated on demand, binary
+agent/.tts_cache/
+
+# Agent Groq key-rotation state (agent/agent/interview/groq_key_rotator.py)
+# — machine-local, regenerated on demand
+agent/.groq_key_state_*.json
+
+# Editor and assistant tooling kept on local disk, not shared.
+
+# Responsive harness output (frontend/scripts/responsive-shots.cjs) --
+# screenshots + report, regenerated per run
+frontend/.responsive/
+
+# Coverage output (H4-A: CI uploads it as an artifact, it is never committed)
+.coverage
+coverage.xml
+htmlcov/

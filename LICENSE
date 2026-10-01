@@ -1,0 +1,23 @@
+Copyright (c) 2026 Hassan Yassin. All rights reserved.
+
+This software and its documentation are proprietary and confidential.
+
+No licence is granted to use, copy, modify, merge, publish, distribute,
+sublicense or sell this software, in whole or in part, except under a
+separate written agreement with the copyright holder.
+
+---
+
+NOTE FOR THE OWNER: this file states the default legal position — all
+rights reserved — because choosing a licence is a legal and commercial
+decision, not a technical one. It grants nothing and is safe to ship as-is.
+
+Replace it if either of these applies:
+
+  - the work was produced under contract and the rights sit with the
+    client rather than with you; or
+  - you intend to grant a recipient the right to use or modify it, in
+    which case the terms belong in the agreement with them, or in a
+    recognised licence placed here (MIT, Apache-2.0, or similar).
+
+Delete this note once the position is settled.

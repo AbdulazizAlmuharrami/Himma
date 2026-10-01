@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@config "../tailwind.config.js";
+
+/* Verbal-flow orchestration (docs/verbal-section-flow-plan.md, B4): the one
+   animation TimeBonusIndicator needs. Defined here because this project has
+   no Tailwind animation plugin wired for v4 -- the `animate-in / fade-in /
+   slide-in-from-*` classes used elsewhere are not emitted at all (verified
+   against the built CSS), so a new component must not depend on them. */
+@keyframes himma-bonus-rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive plan R0 (docs/responsive-design-plan.md §3): safe-area insets
+   as plain custom properties so sticky/fixed bars in the interview can pad
+   for a notch or home indicator (`pb-[var(--safe-bottom)]`) once
+   index.html opts in with viewport-fit=cover. Zero on every desktop. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-start: env(safe-area-inset-left, 0px);
+  --safe-end: env(safe-area-inset-right, 0px);
+}
+
+/* Minimum touch target (WCAG 2.5.8 / platform guidance: 44x44 CSS px).
+   Applied to icon-only controls that are otherwise sized by their icon
+   (the p-1.5 + 16px icon pattern in the editors is ~28px). Additive: it
+   never shrinks a control that is already larger. */
+@utility touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@layer base {
+  :root {
+    /* Background: White */
+    --background: 0 0% 100%; 
+    /* Foreground: Black */
+    --foreground: 0 0% 7%;
+
+    /* Muted: Light Grey / e& Grey */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 39%;
+
+    /* Borders: Subtle neutral */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 2 100% 44%; /* e& Red focus ring */
+
+    /* Primary: e& Red */
+    --primary: 2 100% 44%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: e& Maroon */
+    --secondary: 345 67% 18%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Accent: Soft Neutral / Warm Surface */
+    --accent: 60 17% 88%;
+    --accent-foreground: 0 0% 11%;
+
+    /* Semantics (2026-09-01 contrast fix -- design audit found the
+       previous values failing WCAG AA as text/strokes on white:
+       success 3.19:1, warning 2.29:1, both below the 4.5:1 minimum for
+       normal text (warning even failed the 3:1 minimum for large text/
+       graphics, e.g. the result page's score-gauge stroke). These
+       corrected values (success 5.02:1, warning 7.09:1 against white)
+       keep the same hue family -- still reads as "green"/"amber" -- just
+       darker/more saturated so it holds as foreground color, not just a
+       light background tint. See the candidate-result-page design audit,
+       2026-09-01, for the full computation. */
+    --success: 142 72% 29%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 23 82% 31%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Refined Radius System - Sleeker, professional */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius: var(--radius-md);
+  }
+}
+
+@layer components {
+  .ai-button {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    transition: all 0.2s ease;
+  }
+  .ai-button:hover:not(:disabled) {
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
+    transform: translateY(-1px);
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
