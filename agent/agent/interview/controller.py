@@ -12,8 +12,7 @@ import json
 import logging
 import os
 from typing import Awaitable, Callable, Optional, List
-from datetime import datetime
-
+from datetime import UTC, datetime
 from agent.interview.models import (
     InterviewRuntimeContext, InterviewPhase, InterviewPlan,
     ActionEnum, CandidateControlAction,
@@ -139,7 +138,7 @@ class InterviewController:
         """Starts the deterministic interview timer and transitions to BRIEFING."""
         if not self._start_time:
             self._start_time = time.time()
-            self.context.interview_started_at = datetime.utcnow()
+            self.context.interview_started_at = datetime.now(UTC)
         self._transition_to(InterviewPhase.BRIEFING)
 
     def resume_timer(self):
@@ -147,7 +146,7 @@ class InterviewController:
         if not self._start_time:
             self._start_time = time.time()
             if not self.context.interview_started_at:
-                self.context.interview_started_at = datetime.utcnow()
+                self.context.interview_started_at = datetime.now(UTC)
 
     def set_custom_question(self, question: Question):
         """Set the one generated question to load when technical work begins."""
@@ -2176,7 +2175,7 @@ class InterviewController:
         self.context.hints_used = 0
         self.context.followups_used = 0
         self.context.assistance_records = []
-        self.context.thinking_started_at = datetime.utcnow()
+        self.context.thinking_started_at = datetime.now(UTC)
 
     # ─── LLM Generation ──────────────────────────────────────────────────
 
